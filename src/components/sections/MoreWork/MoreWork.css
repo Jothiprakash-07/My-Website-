@@ -1,0 +1,109 @@
+/* "More work" grid shown below the featured projects. */
+
+.more {
+  padding-top: 0;
+}
+
+.more-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.more-head h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.more-card .label {
+  margin: 1.1rem 0 .4rem;
+}
+
+.more-card h3 {
+  margin-bottom: .4rem;
+}
+
+.more-img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.more-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.more-card:hover .more-img img {
+  transform: scale(1.06);
+}
+
+.more-placeholder {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: .6rem;
+  padding: 12%;
+  background: linear-gradient(150deg, #e5e9ff, #f6f2ff);
+}
+
+.more-placeholder span {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--ink);
+  letter-spacing: -.03em;
+}
+
+.more-placeholder i {
+  display: block;
+  height: 2.4rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 20px -16px rgb(15 15 19 / .4);
+  position: relative;
+  transition: transform .6s var(--ease);
+}
+
+.more-placeholder i::before {
+  content: "";
+  position: absolute;
+  left: .8rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+  border: 2px solid var(--blue);
+}
+
+.more-placeholder i:nth-child(3) {
+  transform: translateX(8%);
+}
+
+.more-card:hover .more-placeholder i:nth-child(3) {
+  transform: translateX(0);
+}
+
+@media (max-width: 900px) {
+  .more-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .more-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

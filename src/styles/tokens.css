@@ -1,0 +1,31 @@
+/* Design tokens: colours, radii, spacing and font stacks used across the site. */
+
+:root {
+  color-scheme: light;
+  --paper: #f3f0ea;
+  --paper-2: #e9e4da;
+  --card: #fbfaf7;
+  --ink: #0f0f13;
+  --ink-2: #1b1c23;
+  --ink-line: #2c2d36;
+  --blue: #0066ff;
+  --blue-deep: #0047c2;
+  --rose: #b03a52;
+  --rose-soft: #f1d9dc;
+  --text: #0f0f13;
+  --muted: #5d5c66;
+  --line: #d8d2c6;
+  --radius: 28px;
+  --radius-sm: 14px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--paper);
+  font-synthesis: none;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}

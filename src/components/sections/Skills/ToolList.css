@@ -1,0 +1,27 @@
+.tools-wrap {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .45rem 1.1rem .45rem .45rem;
+  border-radius: 999px;
+  border: 1px solid var(--ink-line);
+  color: #fff;
+  font-weight: 500;
+  transition: background-color .3s ease, color .3s ease, transform .4s var(--ease);
+}
+
+.tools li:hover {
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-3px);
+}

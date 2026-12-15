@@ -1,0 +1,10 @@
+/*
+ * Global stylesheet entry point (imported once in src/main.jsx).
+ * Component styles live next to each component.
+ */
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./utilities.css";
+@import "./themes.css";
+@import "./buttons.css";

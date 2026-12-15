@@ -1,0 +1,141 @@
+.about-top {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.about-statement {
+  font-size: clamp(2rem, 4.8vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  max-width: 18ch;
+}
+
+.about-pill {
+  display: inline-block;
+  padding: 0 .35em .05em;
+  margin-inline: .12em;
+  border-radius: 999px;
+  background: var(--rose-soft);
+  color: var(--rose);
+  rotate: -2deg;
+}
+
+.about-pill.blue {
+  background: var(--blue);
+  color: #fff;
+  rotate: 2deg;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.about-bio {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  font-size: 1.1rem;
+}
+
+.about-bio .about-lede {
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.about-principles li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  transition: padding .5s var(--ease);
+}
+
+.about-principles li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-principles li:hover {
+  padding-left: .75rem;
+}
+
+.about-principles li:hover h3 {
+  color: var(--blue);
+}
+
+.about-principles h3 {
+  margin-bottom: .4rem;
+  transition: color .3s ease;
+}
+
+.about-num {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--muted);
+  padding-top: .4rem;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-facts > div {
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform .5s var(--ease), background-color .3s ease, color .3s ease;
+}
+
+.about-facts > div:hover {
+  transform: translateY(-6px);
+  background: var(--ink);
+}
+
+.about-facts > div:hover dt {
+  color: #fff;
+}
+
+.about-facts dt {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  color: var(--ink);
+  transition: color .3s ease;
+}
+
+.about-facts dd {
+  margin-top: .4rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about-current {
+  padding: .9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: .95rem;
+  color: var(--ink);
+}
+
+.about-current strong {
+  font-weight: 600;
+}

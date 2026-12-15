@@ -1,0 +1,23 @@
+/* Colour themes for project cards and project detail pages (set via theme-<name>). */
+
+.theme-ink {
+  --card-bg: var(--ink);
+  --glow: var(--blue);
+}
+
+.theme-blue {
+  --card-bg: linear-gradient(145deg, #0a3fb0, var(--blue) 60%, #3a86ff);
+  --glow: #fff;
+}
+
+.theme-rose {
+  --card-bg: linear-gradient(145deg, #4b1220, #7d2236 55%, var(--rose));
+  --glow: #ffb3c1;
+}
+
+.theme-blue .chip.on-dark,
+.theme-rose .chip.on-dark {
+  border-color: rgb(255 255 255 / .3);
+  color: #fff;
+}
+

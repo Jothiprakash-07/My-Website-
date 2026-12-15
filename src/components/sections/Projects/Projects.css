@@ -1,0 +1,192 @@
+/* ---------- Stacked project cards ---------- */
+.stack {
+  display: grid;
+  gap: 2rem;
+}
+
+.stack-card {
+  position: sticky;
+  top: calc(5.5rem + var(--n) * 1.25rem);
+}
+
+.stack-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: min(78vh, 42rem);
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: var(--radius);
+  color: #fff;
+  background: var(--card-bg);
+  box-shadow: 0 -10px 50px -30px rgb(15 15 19 / .5);
+  overflow: hidden;
+  position: relative;
+}
+
+.stack-inner::before {
+  content: "";
+  position: absolute;
+  width: 40rem;
+  aspect-ratio: 1;
+  right: -12rem;
+  bottom: -20rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 35%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.stack-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stack-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: rgb(255 255 255 / .65);
+  margin-bottom: auto;
+  padding-bottom: 2rem;
+}
+
+.stack-title {
+  overflow-wrap: break-word;
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  letter-spacing: -.055em;
+  line-height: .92;
+  margin-bottom: 1rem;
+}
+
+.stack-blurb {
+  color: rgb(255 255 255 / .78);
+  max-width: 38ch;
+  margin-bottom: 1.25rem;
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: 1.5rem;
+}
+
+.stack-stat {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / .15);
+  width: 100%;
+  color: rgb(255 255 255 / .7);
+  font-family: var(--mono);
+  font-size: .8rem;
+}
+
+.stack-stat b {
+  font-family: var(--display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--glow);
+  letter-spacing: -.04em;
+}
+
+.theme-blue .stack-stat b {
+  color: #fff;
+}
+
+.stack-visual {
+  position: relative;
+  align-self: center;
+  display: block;
+  perspective: 1400px;
+}
+
+.stack-visual .mockup {
+  transform: rotateY(-8deg) rotateX(4deg) scale(.97);
+  transition: transform .9s var(--ease);
+}
+
+.stack-card:hover .stack-visual .mockup {
+  transform: none;
+}
+
+.stack-card:hover .mockup-screen img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 900px) {
+  .stack-card {
+    position: relative;
+    top: 0;
+  }
+
+  .stack-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .stack-visual {
+    order: -1;
+  }
+
+  .stack-visual .mockup {
+    transform: none;
+  }
+
+  .stack-meta {
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* Project status label, e.g. "In Progress" */
+.stack-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .9rem;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .25);
+  font-family: var(--mono);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #fff;
+}
+
+.stack-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc542;
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+/* Lighter outline so the button stays visible on blue and rose cards */
+.stack-actions .btn.ghost.on-dark {
+  border-color: rgb(255 255 255 / .35);
+}
+
+.stack-actions .btn.ghost.on-dark:hover {
+  border-color: #fff;
+}
+
+/* Small phones: keep long project names inside the card */
+@media (max-width: 420px) {
+  .stack-title {
+    font-size: clamp(2.2rem, 12vw, 2.8rem);
+  }
+}

@@ -1,0 +1,137 @@
+.xp {
+  border-top: 1px solid var(--ink-line);
+}
+
+.xp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.2fr) minmax(0, 1.3fr) 11rem;
+  gap: 1rem 2rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--ink-line);
+  isolation: isolate;
+}
+
+.xp-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--gutter));
+  z-index: -1;
+  background: var(--blue);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .55s var(--ease);
+}
+
+.xp-item:hover::before {
+  transform: scaleY(1);
+}
+
+.xp-item:hover p,
+.xp-item:hover .xp-idx {
+  color: #fff;
+}
+
+.xp-idx {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: #8a8996;
+}
+
+.xp-main h3 {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  transition: transform .5s var(--ease);
+}
+
+.xp-item:hover .xp-main h3 {
+  transform: translateX(.5rem);
+}
+
+.xp-company {
+  margin-top: .35rem;
+  font-weight: 500;
+  color: #d8d7e0 !important;
+}
+
+.xp-location {
+  font-weight: 400;
+  color: #8a8996;
+}
+
+.xp-current {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .75rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #fff !important;
+}
+
+.xp-current::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1fbf6a;
+  box-shadow: 0 0 0 4px rgb(31 191 106 / .2);
+}
+
+.xp-desc {
+  display: grid;
+  gap: .5rem;
+  font-size: .98rem;
+}
+
+.xp-desc li {
+  position: relative;
+  padding-left: 1rem;
+  color: #a7a6b3;
+  transition: color .3s ease;
+}
+
+.xp-desc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7em;
+  width: .35rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.xp-item:hover .xp-desc li,
+.xp-item:hover .xp-location {
+  color: #fff;
+}
+
+.xp-date {
+  font-family: var(--mono);
+  font-size: .78rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .xp-item {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .xp-desc,
+  .xp-date {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .xp-date {
+    order: -1;
+    grid-row: 1;
+  }
+
+  .xp-idx {
+    grid-row: 1 / span 3;
+  }
+}

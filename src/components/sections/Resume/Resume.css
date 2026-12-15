@@ -1,0 +1,111 @@
+.resume-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.resume-doc {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.resume-paper {
+  display: grid;
+  gap: .55rem;
+  padding: 2rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 30px 50px -30px rgb(15 15 19 / .35);
+  rotate: -2deg;
+  transition: rotate .6s var(--ease), transform .6s var(--ease);
+}
+
+.resume-doc:hover .resume-paper {
+  rotate: 0deg;
+  transform: translateY(-6px);
+}
+
+.resume-paper b {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: -.03em;
+}
+
+.resume-paper i {
+  font-style: normal;
+  font-size: .85rem;
+  color: var(--blue);
+  margin-bottom: .6rem;
+}
+
+.resume-paper em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-top: .7rem;
+}
+
+.resume-paper span {
+  height: .5rem;
+  border-radius: 4px;
+  background: #e8e5de;
+}
+
+.resume-paper span.short {
+  width: 60%;
+}
+
+.resume-paper span.row {
+  height: .9rem;
+  background: linear-gradient(90deg, #d9d5cb 35%, transparent 35% 40%, #eceae4 40%);
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.resume-note {
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+
+.resume-side {
+  display: grid;
+  gap: 1rem;
+}
+
+.resume-block {
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.resume-block h3 {
+  margin-bottom: .3rem;
+}
+
+.resume-edu + .resume-edu {
+  margin-top: 1rem;
+}
+
+.resume-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+@media (max-width: 860px) {
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+}

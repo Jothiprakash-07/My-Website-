@@ -1,0 +1,45 @@
+/* Page layout: content width, section spacing and section headers. */
+
+.shell {
+  width: min(100% - 2 * var(--gutter), 82rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+/* Section header: mono label + big display title */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2.25rem, 5vw, 4rem);
+}
+
+.section-head p:last-child {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 760px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark sections (Experience + Skills form one continuous dark band) */
+.is-dark {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.is-dark p {
+  color: #a7a6b3;
+}
+
+.is-dark + .is-dark {
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding-top: 0;
+}

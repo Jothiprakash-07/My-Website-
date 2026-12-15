@@ -1,0 +1,150 @@
+/* Shared button styles. Variants: .light, .ghost, .blue, .ghost.on-dark */
+
+.btn {
+  --bg: var(--ink);
+  --fg: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .4rem .45rem .4rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .4s var(--ease), background-color .25s ease, color .25s ease;
+}
+
+.btn .btn-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+  transition: transform .4s var(--ease);
+}
+
+.btn .btn-dot svg {
+  transition: transform .4s var(--ease);
+}
+
+.btn:hover .btn-dot svg {
+  transform: rotate(-45deg);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.light {
+  --bg: #fff;
+  --fg: var(--ink);
+}
+
+.btn.ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  border-color: var(--line);
+  padding-right: 1.35rem;
+}
+
+.btn.ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn.ghost.on-dark {
+  --fg: #fff;
+  border-color: var(--ink-line);
+}
+
+.btn.ghost.on-dark:hover {
+  border-color: #fff;
+}
+
+.btn.blue {
+  --bg: var(--blue);
+}
+
+.btn.blue .btn-dot {
+  background: #fff;
+  color: var(--blue);
+}
+
+/* Disabled and loading states (see src/components/common/Button/Button.jsx) */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Pressed state */
+.btn:active {
+  transform: translateY(0) scale(.98);
+}
+
+/* Text link: no pill, underline on hover */
+.btn.link {
+  --bg: transparent;
+  --fg: var(--ink);
+  min-height: 44px;
+  padding: 0;
+  gap: .4rem;
+  border: 0;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .3em;
+  transition: color .25s ease, text-decoration-color .25s ease;
+}
+
+.btn.link:hover {
+  transform: none;
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
+.btn.link.on-dark {
+  --fg: #fff;
+}
+
+/* Round icon-only button (always give it an aria-label) */
+.btn.icon {
+  --bg: transparent;
+  --fg: var(--ink);
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--line);
+  font-size: 1rem;
+}
+
+.btn.icon:hover {
+  --bg: var(--ink);
+  --fg: #fff;
+  transform: translateY(-3px);
+}
+
+.btn.icon.on-dark {
+  --fg: #fff;
+  border-color: var(--ink-line);
+}
+
+.btn.icon.on-dark:hover {
+  --bg: #fff;
+  --fg: var(--ink);
+}
